@@ -3,94 +3,305 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Projects | Arnav Anand</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
     <style>
-        .container{
-            padding:10px;
-            width: 175px;
+        :root {
+            --primary: #64ffda;
+            --secondary: #ff6f61;
+            --bg-dark: #0a192f;
+            --bg-card: #112240;
+            --text-main: #ccd6f6;
+            --text-muted: #8892b0;
+            --button-hover: rgba(100, 255, 218, 0.1);
         }
-        .link{
-            display: flex;
-            border: 2px solid grey;
-            border-radius: 8px;
-            padding: 5px 10px;
-            transition: all 0.3s ease;
-        }
-        .link:hover{
-            color: white;
-            transform: scale(1.3);
-            box-shadow: 0 0 10px grey;
-            background-color: grey;
 
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            background-image: radial-gradient(circle at 10% 20%, rgba(255, 111, 97, 0.03) 0%, transparent 20%),
+                              radial-gradient(circle at 90% 80%, rgba(100, 255, 218, 0.03) 0%, transparent 20%);
         }
-        .container-text{
-            border-left: 4px solid orange;
-            padding-left: 10px;
+
+        /* --- Animations --- */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- Header --- */
+        header {
+            padding: 60px 20px 20px;
+            text-align: center;
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        h1 {
+            color: var(--secondary);
+            font-size: 3rem;
+            letter-spacing: 2px;
+            margin: 0;
+            text-transform: uppercase;
+            text-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+
+        /* --- Main Content --- */
+        main {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px 60px;
+        }
+
+        .intro-text {
+            text-align: center;
+            font-size: 1.1em;
+            color: var(--text-muted);
+            max-width: 700px;
+            margin: 20px auto 50px;
+            line-height: 1.6;
+            animation: fadeInUp 1s ease forwards;
+            animation-delay: 0.2s;
+            opacity: 0;
+        }
+
+        /* --- FIXED TITLE CENTERING --- */
+        .section-title {
+            color: var(--primary);
+            text-align: center; /* Ensures text is centered */
+            font-size: 1.5em;
+            margin: 0 auto 40px auto; /* Centers the block itself */
+            position: relative;
+            display: block; /* Ensures it takes full width to center text inside */
+            animation: fadeInUp 1s ease forwards;
+            animation-delay: 0.3s;
+            opacity: 0;
+        }
+        
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 2px;
+            background: var(--primary);
+            margin: 5px auto 0; /* 'auto' centers the underline */
+        }
+
+        /* --- Project Grid --- */
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            animation: fadeInUp 1s ease forwards;
+            animation-delay: 0.4s;
+            opacity: 0;
+        }
+
+        .project-card {
+            background-color: var(--bg-card);
+            border-radius: 10px;
+            padding: 30px 25px;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 10px 30px -15px rgba(2, 12, 27, 0.7);
+            border-color: var(--primary);
+        }
+
+        .project-card h3 {
+            color: var(--secondary);
+            font-size: 1.4em;
+            margin-top: 0;
             margin-bottom: 15px;
         }
-        a{
+
+        .project-card p {
+            color: var(--text-muted);
+            font-size: 0.95em;
+            line-height: 1.6;
+            margin-bottom: 25px;
+            flex-grow: 1;
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background-color: var(--secondary);
+            opacity: 0.7;
+            transition: 0.3s;
+        }
+
+        .project-card:hover::before {
+            background-color: var(--primary);
+            opacity: 1;
+        }
+
+        /* --- Buttons --- */
+        .btn-project {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            border: 1px solid var(--primary);
+            color: var(--primary);
             text-decoration: none;
-            
+            border-radius: 4px;
+            font-size: 0.9em;
+            transition: all 0.3s ease;
+            width: fit-content;
         }
-        .insta{
-            color: #64ffde;
+
+        .btn-project:hover {
+            background-color: var(--button-hover);
+            transform: translateX(5px);
+        }
+
+        .back-btn-container {
+            margin-top: 60px;
+            text-align: center;
+            animation: fadeInUp 1s ease forwards;
+            animation-delay: 0.6s;
+            opacity: 0;
+        }
+
+        .btn-home {
+            display: inline-block;
+            padding: 12px 30px;
+            background: transparent;
+            color: var(--secondary);
+            border: 2px solid var(--secondary);
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
             transition: all 0.3s ease;
         }
-        .insta:hover{
-            color: #E1306C;
-            scale: transform(1.1);
+
+        .btn-home:hover {
+            background: var(--secondary);
+            color: #fff;
+            box-shadow: 0 0 15px rgba(255, 111, 97, 0.4);
         }
-        .git{
-            color: #64ffde;
-            transition: all 0.3s ease;
+
+        /* --- Footer --- */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            background-color: #020c1b;
+            border-top: 1px solid rgba(255,255,255,0.05);
         }
-        .git:hover{
-            color: white;
+
+        .social-links {
+            margin-top: 10px;
+            display: flex;
+            justify-content: center;
+            gap: 25px;
         }
-        .bi-linkedin{
-            color: #64ffde;
-            font-size: 35px;
-            transition: all 0.3s ease;
+
+        .social-icon {
+            font-size: 1.5rem;
+            color: var(--text-muted);
+            transition: 0.3s;
         }
-        .bi-linkedin:hover{
-            color: #0077B5;
+
+        .social-icon:hover { transform: translateY(-3px); }
+        .bi-instagram:hover { color: #E1306C; }
+        .bi-github:hover { color: var(--primary); }
+        .bi-linkedin:hover { color: #0077B5; }
+        
+        @media (max-width: 600px) {
+            h1 { font-size: 2.2rem; }
         }
+
     </style>
-   
 </head>
-<body style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;background-color: #1a1a1a; color: #e0e0e0; margin: 0;padding: 0;">
-<header style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;font-size: 2.5em;font-weight: 700;align-items: center;border-radius: 8px;display: flex;text-align: center;letter-spacing: 2px;background: linear-gradient(135deg, #333333, #1a1a1a);
-border-left: 4px solid red;border-right: 4px solid red;border-top: 4px solid red;border-bottom: 4px solid red;margin-bottom: 5px;color: orange;justify-content: center;">
-Projects</header>
-<main style="max-width: 900px; margin: 40px auto; padding: 0 20px;">
-      <div style="margin-bottom: 50px; text-align: center;">
-        <p style="font-size: 1.5em; line-height: 1.8; border-bottom: 1px solid #333; padding-bottom: 20px">Hello everyone! Welcome to my Projects page. Here, you'll find a showcase of my coding projects that highlight my skills and passion for technology.</p>
-      </div>
-<h2 style="color: #64ffda; margin-bottom: 25px; text-align: center; font-size: 1.8em; border-bottom: 2px solid #64ffda; padding-bottom: 10px;">PROJECT SHOWCASE</h2>
-<div style="margin-bottom: 40px;">
-    <h3 style="color: #ff6f61; font-size: 1.5em; margin-bottom: 10px;">1. Personal Portfolio Website</h3>
-    <p style="font-size: 1.1em; line-height: 1.6;" class="container-text">A responsive personal portfolio website built using HTML, CSS and bootstrap to showcase my skills, projects, and contact information.</p>
-    <div class="container">
-    <a href="https://arnavanand3749-sys.github.io/arnavanand.github.io/test2.html" style="color: #64ffde;text-decoration: none;font-size: 20px;" class="link">Veiw my work<i class="bi bi-link" style="color: #64ffde; margin-left: 5px;"></i></a></div>
-    <h3 style="color: #ff6f61; font-size: 1.5em; margin-bottom: 10px;">2. Netflix Inspired login page.</h3>
-    <p style="font-size: 1.1em; line-height: 1.6;" class="container-text">This is a netflix inspired login page called Arnavflix. It is made using HTML, CSS and Bootstrap.</p>
-    <div class="container">
-    <a href="https://arnavanand3749-sys.github.io/arnavflix.github.io/" style="color: #64ffde;text-decoration: none;font-size: 20px;" class="link">Veiw my work<i class="bi bi-link" style="color: #64ffde; margin-left: 5px;"></i></a></div>
-<hr style="border-radius: 2px; border-bottom: 2px solid #63ffda;">
-</main>
-    <footer style="text-align: center; padding: 30px 20px; border-top: 1px solid #333; background-color: #111; bottom: 0; width: 100%; left: 0;">
-            <h3 style="color: #ffffff; margin-bottom: 20px; font-weight: 400;">Connect with Me</h3>
+<body>
+
+    <header>
+        <h1>PROJECTS</h1>
+    </header>
+
+    <main>
+        <div class="intro-text">
+            <p>Welcome to my showcase. Here, you'll find a collection of my coding projects that highlight my skills in web development and passion for technology.</p>
+        </div>
+
+        <h2 class="section-title">PROJECT SHOWCASE</h2>
+
+        <div class="project-grid">
             
-            <a href="https://www.instagram.com/roll.185/" target="_blank" style="margin: 0 15px;">
-            <i class="bi bi-instagram insta" style="font-size: 35px;"></i>
-        </a>
-        <a href="https://github.com/arnavanand3749-sys" target="_blank" style="margin: 0 15px;">
-            <i class="bi bi-github git" style="font-size: 35px;"></i>
-        </a>
-        <a href="https://www.linkedin.com/in/arnav-anand-51a48838b/" style="margin: 0 15px;" target="_blank"> <i class="bi bi-linkedin linkedin" style="font-size: 35px;"></i></a>
-            <br><br>
-            <a  href="test2.html"   style="font-size: 15px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; font-weight: 700;color: #ff9500;margin-top: 5px; border-radius: 5px;display: block;background: linear-gradient(135deg, #494848, #272828);border-right: 5px solid #caf108;border-left: 5px solid #caf108;text-align: center;">Back To Home(Thanks For visiting).<i class="bi bi-house-fill"></i></a>
+            <div class="project-card">
+                <div>
+                    <h3>Personal Portfolio</h3>
+                    <p>A responsive personal portfolio website built using HTML, CSS, and Bootstrap to showcase my skills, education, and contact information effectively.</p>
+                </div>
+                <a href="https://arnavanand3749-sys.github.io/arnavanand.github.io/test2.html" class="btn-project">
+                    View Work <i class="bi bi-box-arrow-up-right"></i>
+                </a>
+            </div>
+
+            <div class="project-card">
+                <div>
+                    <h3>Arnavflix</h3>
+                    <p>A visually engaging Netflix-inspired login page. This project demonstrates proficiency in modern UI cloning using HTML, CSS, and Bootstrap.</p>
+                </div>
+                <a href="https://arnavanand3749-sys.github.io/arnavflix.github.io/" class="btn-project">
+                    View Work <i class="bi bi-box-arrow-up-right"></i>
+                </a>
+            </div>
+
+            <div class="project-card">
+                <div>
+                    <h3>LawSections</h3>
+                    <p>A utility website explaining Indian law in plain English. Features a clean UI and a pure CSS-logic filtering system for easy navigation.</p>
+                </div>
+                <a href="https://arnavanand3749-sys.github.io/lawsections.github.io/" class="btn-project">
+                    View Work <i class="bi bi-box-arrow-up-right"></i>
+                </a>
+            </div>
+
+        </div>
+
+        <div class="back-btn-container">
+            <a href="test2.html" class="btn-home">
+                <i class="bi bi-house-door-fill"></i> Back To Home
+            </a>
+        </div>
+    </main>
+
+    <footer>
+        <h3 style="color: var(--text-main); font-weight: 400; font-size: 1.1em; margin-bottom: 20px;">Connect with Me</h3>
+        
+        <div class="social-links">
+            <a href="https://www.instagram.com/roll.185/" target="_blank">
+                <i class="bi bi-instagram social-icon"></i>
+            </a>
+            <a href="https://github.com/arnavanand3749-sys" target="_blank">
+                <i class="bi bi-github social-icon"></i>
+            </a>
+            <a href="https://www.linkedin.com/in/arnav-anand-51a48838b/" target="_blank"> 
+                <i class="bi bi-linkedin social-icon"></i>
+            </a>
+        </div>
+        
+        <p style="margin-top: 25px; color: #555; font-size: 0.8em;">&copy; 2025 Arnav Anand. Thanks for visiting.</p>
+    </footer>
 
 </body>
 </html>

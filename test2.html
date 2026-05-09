@@ -5,161 +5,356 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Arnav Anand | Advanced Portfolio</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
     <style>
-        .education{
+        :root {
+            --primary: #64ffda;
+            --bg-dark: #0a192f;
+            --bg-card: #112240;
+            --text-main: #ccd6f6;
+            --text-muted: #8892b0;
+            --orange: #f97316;
+            --blue: #3b82f6;
+            --green: #10b981;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            background-image: radial-gradient(circle at 10% 20%, rgba(100, 255, 218, 0.03) 0%, transparent 20%),
+                              radial-gradient(circle at 90% 80%, rgba(59, 130, 246, 0.03) 0%, transparent 20%);
+        }
+
+        /* --- Animations --- */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        @keyframes glow {
+            0% { box-shadow: 0 0 5px var(--primary); }
+            50% { box-shadow: 0 0 20px var(--primary), 0 0 10px var(--primary); }
+            100% { box-shadow: 0 0 5px var(--primary); }
+        }
+
+        /* --- Layout & Typography --- */
+        header {
+            padding: 80px 20px 40px;
+            text-align: center;
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        h1 {
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-size: 3.5rem;
+            letter-spacing: 2px;
+            font-weight: 700;
             transition: all 0.3s ease;
-            background-color: #2a2a2a; 
-            padding: 20px; 
-            text-decoration: none; 
-            color: #e0e0e0; 
-            border-radius: 8px; 
-            display: block; 
-            font-weight: bold; 
-            text-align: center; 
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.4); 
-            border-left: 4px solid #f97316;
+            text-shadow: 0 4px 10px rgba(0,0,0,0.3);
         }
-        .education:hover{
-            transform: scale(1.05);
-            box-shadow: 4px 4px 10px #f97316;
+
+        h1:hover {
+            transform: scale(1.02);
+            text-shadow: 0 0 15px rgba(100, 255, 218, 0.5);
         }
-        .experience{
-            transition: all 0.3s ease;
-            background-color: #2a2a2a; 
-            padding: 20px; 
-            text-decoration: none; 
-            color: #e0e0e0; 
-            border-radius: 8px; 
-            display: block; 
-            font-weight: bold; 
-            text-align: center; 
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.4); 
-            border-left: 4px solid #3b82f6;
+
+        .typewriter {
+            font-size: 1.2em;
+            color: var(--text-muted);
+            min-height: 1.5em;
         }
-        .experience:hover{
-            transform: scale(1.05);
-            box-shadow: 4px 4px 10px #3b82f6;
+
+        main {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
         }
-        .project{
-            transition: all 0.3s ease;
-            background-color: #2a2a2a; 
-            padding: 20px; 
-            text-decoration: none; 
-            color: #e0e0e0; 
-            border-radius: 8px; 
-            display: block; 
-            font-weight: bold; 
-            text-align: center; 
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.4); 
-            border-left: 4px solid #10b981;
+
+        .intro-text {
+            text-align: center;
+            font-size: 1.1em;
+            line-height: 1.8;
+            color: var(--text-muted);
+            max-width: 700px;
+            margin: 0 auto 60px;
+            animation: fadeInUp 1s ease forwards;
+            animation-delay: 0.2s;
+            opacity: 0; /* Starts hidden */
         }
-        .project:hover{
-            transform: scale(1.05);
-            box-shadow: 4px 4px 10px #10b981;
+
+        .section-title {
+            color: var(--primary);
+            text-align: center;
+            font-size: 2em;
+            margin: 60px 0 40px;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
         }
-        .image{
-            transition: all 0.3s ease;
-            display: block; border-radius: 8px; border: 3px solid #64ffda; box-shadow: 0 8px 15px rgba(0, 0, 0, 0.5);
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: var(--primary);
+            margin: 10px auto 0;
+            border-radius: 2px;
         }
-        .image:hover{
-            transform: scale(1.04);
-            box-shadow: 2px 2px 15px #64ffde;
+
+        /* --- Cards Section --- */
+        .card-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+            padding: 0;
+            list-style: none;
+            animation: fadeInUp 1s ease forwards;
+            animation-delay: 0.4s;
+            opacity: 0;
         }
-        a{
+
+        .nav-card {
+            flex: 1 1 280px;
+            background: var(--bg-card);
+            padding: 30px 20px;
             text-decoration: none;
-            
+            color: var(--text-main);
+            border-radius: 12px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 1.2rem;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
         }
-        .insta{
-            color: #64ffde;
+
+        /* Glass shine effect on hover */
+        .nav-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.05), transparent);
+            transition: 0.5s;
+        }
+
+        .nav-card:hover::before {
+            left: 100%;
+        }
+
+        .nav-card:hover {
+            transform: translateY(-10px);
+            background: #172a45;
+        }
+
+        .card-edu { border-bottom: 4px solid var(--orange); }
+        .card-exp { border-bottom: 4px solid var(--blue); }
+        .card-proj { border-bottom: 4px solid var(--green); }
+
+        .nav-card:hover.card-edu { box-shadow: 0 10px 30px rgba(249, 115, 22, 0.2); }
+        .nav-card:hover.card-exp { box-shadow: 0 10px 30px rgba(59, 130, 246, 0.2); }
+        .nav-card:hover.card-proj { box-shadow: 0 10px 30px rgba(16, 185, 129, 0.2); }
+
+        /* --- Profile Image --- */
+        .profile-section {
+            text-align: center;
+            margin-top: 60px;
+            animation: fadeInUp 1s ease forwards;
+            animation-delay: 0.6s;
+            opacity: 0;
+        }
+
+        .image-wrapper {
+            position: relative;
+            display: inline-block;
+            border-radius: 15px;
+            padding: 10px;
+            /* Create a rotating border effect container */
+            background: linear-gradient(45deg, var(--bg-dark), var(--bg-card)); 
+        }
+
+        .profile-img {
+            display: block;
+            border-radius: 10px;
+            border: 2px solid var(--primary);
+            transition: all 0.3s ease;
+            filter: grayscale(30%);
+            /* Floating animation */
+            animation: float 6s ease-in-out infinite; 
+            object-fit: cover;
+        }
+
+        .profile-img:hover {
+            filter: grayscale(0%);
+            transform: scale(1.02);
+            box-shadow: 0 0 25px rgba(100, 255, 218, 0.3);
+            border-color: #fff;
+        }
+
+        .click-hint {
+            margin-top: 20px;
+            font-size: 0.9em;
+            color: var(--primary);
+            opacity: 0.8;
+            letter-spacing: 1px;
+        }
+
+        /* --- Footer --- */
+        footer {
+            text-align: center;
+            padding: 50px 20px;
+            margin-top: 80px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 20px;
+        }
+
+        .social-icon {
+            color: var(--text-muted);
+            font-size: 28px;
             transition: all 0.3s ease;
         }
-        .insta:hover{
-            color: #E1306C;
-            scale: transform(1.1);
+
+        .social-icon:hover {
+            transform: translateY(-5px);
         }
-        .git{
-            color: #64ffde;
-            transition: all 0.3s ease;
+
+        .bi-instagram:hover { color: #E1306C; }
+        .bi-github:hover { color: var(--primary); }
+        .bi-linkedin:hover { color: #0077B5; }
+
+        footer p {
+            color: var(--text-muted);
+            font-size: 0.85em;
         }
-        .git:hover{
-            color: white;
-        }
-        .bi-linkedin{
-            color: #64ffde;
-            font-size: 35px;
-            transition: all 0.3s ease;
-        }
-        .bi-linkedin:hover{
-            color: #0077B5;
+
+        /* Responsive tweaks */
+        @media (max-width: 600px) {
+            h1 { font-size: 2.5rem; }
+            .card-container { flex-direction: column; }
         }
     </style>
-
 </head>
-<body style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #1a1a1a; color: #e0e0e0; margin: 0; padding: 0;">
+<body>
 
-    <header style="padding: 40px 20px; text-align: center; background: linear-gradient(135deg, #333333, #1a1a1a);">
-        <h1 style="color: #64ffda; margin-bottom: 5px; font-size: 2.5em; letter-spacing: 2px;">ARNAV ANAND</h1>
-        <p style="color: #ffffff; font-size: 1.1em; font-weight: 300;">B.Tech Student & Passionate Coder</p>
+    <header>
+        <h1>ARNAV ANAND</h1>
+        <div class="typewriter" id="typing-text"></div>
     </header>
 
-    <main style="max-width: 900px; margin: 40px auto; padding: 0 20px;">
-        <div style="margin-bottom: 50px; text-align: center;">
-            <p style="font-size: 1.1em; line-height: 1.8; border-bottom: 1px solid #333; padding-bottom: 20px;">
-                Hello everyone! I appreciate you taking the time to visit my portfolio. I am a B.Tech student from PW IOI Lucknow, and I am deeply passionate about coding and building impactful projects.
+    <main>
+        <div class="intro-text">
+            <p>
+                Hello! I appreciate you taking the time to visit my portfolio. <br>
+                I am a B.Tech student from <strong>PW IOI Lucknow</strong>, deeply passionate about coding, system architecture, and building impactful projects.
             </p>
         </div>
 
-        <h2 style="color: #64ffda; margin-bottom: 25px; text-align: center; font-size: 1.8em; border-bottom: 2px solid #64ffda; padding-bottom: 10px;">CORE DETAILS</h2>
+        <h2 class="section-title">CORE DETAILS</h2>
         
-        <ul style="list-style-type: none; padding: 0; display: flex; justify-content: space-around; flex-wrap: wrap;">
-            
-            <li style="margin: 10px; flex: 1 1 250px;">
-            <a href="education.html"   class="education">
-                    🎓 Education
-                </a>
-            </li>
-            
-            <li style="margin: 10px; flex: 1 1 250px;">
-                <a href="experience.html" class="experience">
-                    💼 Experience
-                </a>
-            </li>
-            
-            <li style="margin: 10px; flex: 1 1 250px;">
-                <a href="project.html" class="project">
-                    💻 Projects
-                </a>
-            </li>
-        </ul>
-
-        <hr style="margin-top: 50px; border: 0; border-top: 1px solid #333;">
-
-        <h2 style="color: #64ffda; margin-top: 40px; margin-bottom: 25px; text-align: center; font-size: 1.8em;">MY PROFILE</h2>
-        
-        <div style="text-align: center;">
-            <a href="bio.html" target="_blank" style="display: inline-block;">
-                <img src="Photo.jpeg" alt="Arnav Anand wearing a maroon kurta" height="350" width="230" 
-                 class="image">
+        <div class="card-container">
+            <a href="education.html" class="nav-card card-edu">
+                <span>🎓 Education</span>
             </a>
-            <p style="margin-top: 15px; font-style: italic; color: #b0b0b0;">
-                Click the image to learn more about my background.
-            </p>
             
+            <a href="experience.html" class="nav-card card-exp">
+                <span>💼 Experience</span>
+            </a>
+            
+            <a href="project.html" class="nav-card card-proj">
+                <span>💻 Projects</span>
+            </a>
+        </div>
+
+        <h2 class="section-title">MY PROFILE</h2>
+        
+        <div class="profile-section">
+            <a href="bio.html" target="_blank" class="image-wrapper">
+                <img src="Photo.jpeg" alt="Arnav Anand" height="350" width="230" class="profile-img">
+            </a>
+            <p class="click-hint">
+                <i class="bi bi-cursor"></i> Click the image for Bio
+            </p>
         </div>
     </main>
 
-    <footer style="text-align: center; padding: 30px 20px; border-top: 1px solid #333; background-color: #111;">
-        <h3 style="color: #ffffff; margin-bottom: 20px; font-weight: 400;">Connect with Me</h3>
+    <footer>
+        <h3 style="color: var(--text-main); font-weight: 500;">Let's Connect</h3>
         
-        <a href="https://www.instagram.com/roll.185/" target="_blank" style="margin: 0 15px;">
-            <i class="bi bi-instagram insta" style="font-size: 35px;"></i>
-        </a>
-        <a href="https://github.com/arnavanand3749-sys" target="_blank" style="margin: 0 15px;">
-            <i class="bi bi-github git" style="font-size: 35px;"></i>
-        </a>
-        <a href="https://www.linkedin.com/in/arnav-anand-51a48838b/" style="margin: 0 15px;" target="_blank"> <i class="bi bi-linkedin linkedin" style="font-size: 35px;"></i></a>
+        <div class="social-links">
+            <a href="https://www.instagram.com/roll.185/" target="_blank">
+                <i class="bi bi-instagram social-icon"></i>
+            </a>
+            <a href="https://github.com/arnavanand3749-sys" target="_blank">
+                <i class="bi bi-github social-icon"></i>
+            </a>
+            <a href="https://www.linkedin.com/in/arnav-anand-51a48838b/" target="_blank"> 
+                <i class="bi bi-linkedin social-icon"></i>
+            </a>
+        </div>
         
-        <p style="margin-top: 25px; color: #555; font-size: 0.8em;">&copy; 2024 Arnav Anand. All rights reserved.</p>
+        <p>&copy; 2025 Arnav Anand. Built with <span style="color:var(--primary)">&#10084;</span> and Code.</p>
     </footer>
+
+    <script>
+        const textElement = document.getElementById('typing-text');
+        const phrases = ["B.Tech Student", "Passionate Coder", "Full Stack Developer", "Tech Enthusiast"];
+        let phraseIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+
+        function type() {
+            const currentPhrase = phrases[phraseIndex];
+            
+            if (isDeleting) {
+                textElement.textContent = currentPhrase.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                textElement.textContent = currentPhrase.substring(0, charIndex + 1);
+                charIndex++;
+            }
+
+            if (!isDeleting && charIndex === currentPhrase.length) {
+                isDeleting = true;
+                setTimeout(type, 2000); // Wait before deleting
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                phraseIndex = (phraseIndex + 1) % phrases.length;
+                setTimeout(type, 500); // Wait before typing next
+            } else {
+                setTimeout(type, isDeleting ? 100 : 150); // Speed of typing/deleting
+            }
+        }
+
+        // Start the typing effect when page loads
+        document.addEventListener('DOMContentLoaded', type);
+    </script>
 </body>
 </html>
